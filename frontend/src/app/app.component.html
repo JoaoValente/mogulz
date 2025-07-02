@@ -1,0 +1,107 @@
+<!-- Navigation Bar -->
+<nav class="navbar" *ngIf="showNavbar && currentUser">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a routerLink="/dashboard" class="brand-link">
+        <h2>{{title}}</h2>
+      </a>
+    </div>
+    
+    <div class="nav-menu">
+      <!-- Navigation Links - Hidden on Dashboard -->
+      <ng-container *ngIf="!isDashboardView">
+        <!-- Core Navigation -->
+        <a routerLink="/dashboard" class="nav-link" routerLinkActive="active">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </a>
+        
+        <a routerLink="/social" class="nav-link" routerLinkActive="active">
+          <span class="nav-icon">🌐</span>
+          Social
+        </a>
+        
+        <a routerLink="/jobs" class="nav-link" routerLinkActive="active">
+          <span class="nav-icon">💼</span>
+          Jobs
+        </a>
+        
+        <!-- Business Management Dropdown -->
+        <div class="nav-dropdown" *ngIf="hasManagerAccess()">
+          <span class="nav-link dropdown-toggle">
+            <span class="nav-icon">🏢</span>
+            Business
+            <span class="dropdown-arrow">▼</span>
+          </span>
+          <div class="dropdown-content">
+            <a routerLink="/contacts" class="dropdown-link">
+              <span class="dropdown-icon">📞</span>
+              Contacts
+            </a>
+            <a routerLink="/company" class="dropdown-link">
+              <span class="dropdown-icon">🏢</span>
+              Company Profile
+            </a>
+            <a routerLink="/products" class="dropdown-link">
+              <span class="dropdown-icon">�</span>
+              Products
+            </a>
+            <a routerLink="/warehouse" class="dropdown-link">
+              <span class="dropdown-icon">�</span>
+              Warehouse
+            </a>
+          </div>
+        </div>
+        
+        <!-- HR & Organization Dropdown -->
+        <div class="nav-dropdown" *ngIf="hasManagerAccess()">
+          <span class="nav-link dropdown-toggle">
+            <span class="nav-icon">�</span>
+            Organization
+            <span class="dropdown-arrow">▼</span>
+          </span>
+          <div class="dropdown-content">
+            <a routerLink="/users" class="dropdown-link">
+              <span class="dropdown-icon">�</span>
+              User Management
+            </a>
+            <a routerLink="/organigram" class="dropdown-link">
+              <span class="dropdown-icon">�</span>
+              Organigram
+            </a>
+            <a routerLink="/salaries" class="dropdown-link">
+              <span class="dropdown-icon">💰</span>
+              Salary Management
+            </a>
+          </div>
+        </div>
+      </ng-container>
+      
+      <!-- User menu -->
+      <div class="nav-dropdown user-menu">
+        <span class="nav-link dropdown-toggle user-toggle" (click)="toggleUserMenu()">
+          <span class="user-avatar">{{currentUser.firstName[0]}}{{currentUser.lastName[0]}}</span>
+          <span class="user-name">{{currentUser.firstName}}</span>
+          <span class="dropdown-arrow" [class.open]="userMenuOpen">▼</span>
+        </span>
+        <div class="dropdown-content user-dropdown" [class.show]="userMenuOpen">
+          <div class="user-info">
+            <strong>{{currentUser.firstName}} {{currentUser.lastName}}</strong>
+            <span class="user-role">{{currentUser.role}}</span>
+            <span class="user-email">{{currentUser.email}}</span>
+          </div>
+          <hr>
+          <button (click)="logout()" class="logout-btn">
+            <span class="nav-icon">🚪</span>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content" [class.with-navbar]="showNavbar && currentUser">
+  <router-outlet></router-outlet>
+</main>

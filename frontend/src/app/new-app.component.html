@@ -1,0 +1,45 @@
+<!-- Navigation Bar -->
+<nav class="navbar" *ngIf="showNavbar && currentUser">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <h2>{{title}}</h2>
+    </div>
+    
+    <div class="nav-menu">
+      <a routerLink="/dashboard" class="nav-link">Dashboard</a>
+      <a routerLink="/social" class="nav-link">Social</a>
+      
+      <!-- Manager/CEO/HR only links -->
+      <div *ngIf="hasManagerAccess()" class="nav-dropdown">
+        <span class="nav-link dropdown-toggle">Management</span>
+        <div class="dropdown-content">
+          <a routerLink="/users" class="dropdown-link">Users</a>
+          <a routerLink="/contacts" class="dropdown-link">Contacts</a>
+          <a routerLink="/organigram" class="dropdown-link">Organigram</a>
+          <a routerLink="/company" class="dropdown-link">Company Page</a>
+          <a routerLink="/salaries" class="dropdown-link">Salaries</a>
+        </div>
+      </div>
+      
+      <a routerLink="/products" class="nav-link" *ngIf="hasManagerAccess()">Products</a>
+      <a routerLink="/warehouse" class="nav-link" *ngIf="hasManagerAccess()">Warehouse</a>
+      <a routerLink="/jobs" class="nav-link">Jobs</a>
+      
+      <!-- User menu -->
+      <div class="nav-dropdown">
+        <span class="nav-link dropdown-toggle">{{currentUser?.firstName}} {{currentUser?.lastName}}</span>
+        <div class="dropdown-content">
+          <span class="dropdown-info">{{currentUser?.role}}</span>
+          <span class="dropdown-info">{{currentUser?.email}}</span>
+          <hr>
+          <button (click)="logout()" class="dropdown-link logout-btn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content" [class.with-navbar]="showNavbar && currentUser">
+  <router-outlet></router-outlet>
+</main>

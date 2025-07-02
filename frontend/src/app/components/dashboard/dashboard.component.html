@@ -1,0 +1,170 @@
+<div class="dashboard">
+  <!-- Top Navigation Bar -->
+  <div class="dashboard-topbar">
+    <div class="topbar-brand">
+      <h2>Mogulz Platform</h2>
+    </div>
+    <div class="topbar-user">
+      <div class="user-menu-dashboard">
+        <button class="user-toggle-dashboard" (click)="toggleUserMenu()">
+          <span class="user-avatar">{{currentUser?.firstName?.[0]}}{{currentUser?.lastName?.[0]}}</span>
+          <div class="user-details">
+            <span class="user-name">{{currentUser?.firstName}} {{currentUser?.lastName}}</span>
+            <span class="user-role">{{currentUser?.role}}</span>
+          </div>
+          <span class="dropdown-arrow-dashboard" [class.open]="userMenuOpen">▼</span>
+        </button>
+        <div class="user-dropdown-dashboard" [class.show]="userMenuOpen">
+          <div class="user-profile">
+            <div class="user-avatar-large">{{currentUser?.firstName?.[0]}}{{currentUser?.lastName?.[0]}}</div>
+            <div class="user-info">
+              <strong>{{currentUser?.firstName}} {{currentUser?.lastName}}</strong>
+              <span class="user-role-badge">{{currentUser?.role}}</span>
+              <span class="user-email">{{currentUser?.email}}</span>
+            </div>
+          </div>
+          <hr>
+          <button (click)="logout()" class="logout-btn-dashboard">
+            <span class="logout-icon">🚪</span>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>Welcome back, {{currentUser?.firstName}}! 👋</h1>
+      <p>Manage your enterprise operations from this central dashboard</p>
+    </div>
+    <div class="header-stats">
+      <div class="quick-stat">
+        <span class="stat-number">{{stats.totalEmployees || 0}}</span>
+        <span class="stat-label">Employees</span>
+      </div>
+      <div class="quick-stat">
+        <span class="stat-number">{{stats.activeProjects || 0}}</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="quick-stat">
+        <span class="stat-number">{{stats.pendingTasks || 0}}</span>
+        <span class="stat-label">Tasks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions Grid -->
+  <div class="quick-actions-section">
+    <h2 class="section-title">Quick Actions</h2>
+    <div class="actions-grid">
+      <!-- Social Feed -->
+      <a routerLink="/social" class="action-card social">
+        <div class="card-icon">🌐</div>
+        <div class="card-content">
+          <h3>Social Feed</h3>
+          <p>Connect with your team and share updates</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- Job Management -->
+      <a routerLink="/jobs" class="action-card jobs">
+        <div class="card-icon">💼</div>
+        <div class="card-content">
+          <h3>Job Postings</h3>
+          <p>Manage job openings and recruitment</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- Contacts -->
+      <a routerLink="/contacts" class="action-card contacts">
+        <div class="card-icon">📞</div>
+        <div class="card-content">
+          <h3>Contacts</h3>
+          <p>Business contacts and client management</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- User Management -->
+      <a routerLink="/users" class="action-card users">
+        <div class="card-icon">👥</div>
+        <div class="card-content">
+          <h3>User Management</h3>
+          <p>Manage employees and team structure</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- Company Profile -->
+      <a routerLink="/company" class="action-card company">
+        <div class="card-icon">🏢</div>
+        <div class="card-content">
+          <h3>Company Profile</h3>
+          <p>Company information and settings</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- Organigram -->
+      <a routerLink="/organigram" class="action-card organigram">
+        <div class="card-icon">🔗</div>
+        <div class="card-content">
+          <h3>Organigram</h3>
+          <p>View organizational structure</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- Salary Management -->
+      <a routerLink="/salaries" class="action-card salaries">
+        <div class="card-icon">💰</div>
+        <div class="card-content">
+          <h3>Salary Management</h3>
+          <p>Payroll and compensation management</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- Product Management -->
+      <a routerLink="/products" class="action-card products">
+        <div class="card-icon">📦</div>
+        <div class="card-content">
+          <h3>Products</h3>
+          <p>Product catalog and inventory</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <!-- Warehouse -->
+      <a routerLink="/warehouse" class="action-card warehouse">
+        <div class="card-icon">🏭</div>
+        <div class="card-content">
+          <h3>Warehouse</h3>
+          <p>Inventory tracking and management</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="recent-activity-section">
+    <h2 class="section-title">Recent Activity</h2>
+    <div class="activity-grid">
+      <div class="activity-card" *ngFor="let activity of recentActivities">
+        <div class="activity-icon" [ngClass]="activity.type">
+          <span>{{activity.icon}}</span>
+        </div>
+        <div class="activity-content">
+          <h4>{{activity.title}}</h4>
+          <p>{{activity.description}}</p>
+          <span class="activity-time">{{activity.time}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

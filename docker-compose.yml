@@ -1,0 +1,161 @@
+version: '3.8'
+
+services:
+  # Database
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: mogulz
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mogulz-network
+
+  # RabbitMQ
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - mogulz-network
+
+  # API Gateway
+  gateway:
+    build:
+      context: ./backend
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/mogulz?sslmode=disable
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+      - AUTH_SERVICE_URL=http://auth-service:8081
+      - USER_SERVICE_URL=http://user-service:8082
+      - PRODUCT_SERVICE_URL=http://product-service:8083
+      - SOCIAL_SERVICE_URL=http://social-service:8084
+      - JOBS_SERVICE_URL=http://jobs-service:8085
+      - FINANCE_SERVICE_URL=http://finance-service:8086
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - mogulz-network
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ./backend
+      dockerfile: services/auth/Dockerfile
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/mogulz?sslmode=disable
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+      - AUTH_PORT=8081
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - mogulz-network
+
+  # User Service
+  user-service:
+    build:
+      context: ./backend
+      dockerfile: services/users/Dockerfile
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/mogulz?sslmode=disable
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+      - USER_PORT=8082
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - mogulz-network
+
+  # Product Service
+  product-service:
+    build:
+      context: ./backend
+      dockerfile: services/products/Dockerfile
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/mogulz?sslmode=disable
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+      - PRODUCT_PORT=8083
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - mogulz-network
+
+  # Social Service
+  social-service:
+    build:
+      context: ./backend
+      dockerfile: services/social/Dockerfile
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/mogulz?sslmode=disable
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+      - SOCIAL_PORT=8084
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - mogulz-network
+
+  # Jobs Service
+  jobs-service:
+    build:
+      context: ./backend
+      dockerfile: services/jobs/Dockerfile
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/mogulz?sslmode=disable
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+      - JOBS_PORT=8085
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - mogulz-network
+
+  # Finance Service
+  finance-service:
+    build:
+      context: ./backend
+      dockerfile: services/finance/Dockerfile
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/mogulz?sslmode=disable
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+      - FINANCE_PORT=8086
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - mogulz-network
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    environment:
+      - API_URL=http://localhost:8080
+    depends_on:
+      - gateway
+    networks:
+      - mogulz-network
+
+volumes:
+  postgres_data:
+
+networks:
+  mogulz-network:
+    driver: bridge

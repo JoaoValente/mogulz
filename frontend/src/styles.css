@@ -1,0 +1,50 @@
+/* Global styles for modern, clean UI */
+
+/* Box-sizing reset for all elements */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Base font and layout settings */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8fafc;
+  color: #2d3748;
+  line-height: 1.6;
+}
+
+/* Form elements consistent sizing */
+input, textarea, select, button {
+  box-sizing: border-box;
+  max-width: 100%;
+  font-family: inherit;
+}
+
+/* Responsive images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Container responsiveness */
+.container, .card, .form-container, .input-container {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Common layout fixes */
+.row, .grid, .flex-container {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Form group responsive */
+.form-group, .form-control, .input-group {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
